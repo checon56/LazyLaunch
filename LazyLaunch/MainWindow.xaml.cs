@@ -32,11 +32,18 @@ public partial class MainWindow : Window
             _vm.SelectedItem = List.SelectedItem as Models.LaunchItem;
         };
 
+        List.MouseDoubleClick += async (_, __) => await _vm.EditArgumentsAsync();
+
         BtnAdd.Click += async (_, __) => await _vm.AddAsync();
         BtnDelete.Click += async (_, __) => await _vm.DeleteAsync();
         BtnEnable.Click += async (_, __) =>
         {
             await _vm.ToggleEnableAsync();
+            List.Items.Refresh();
+        };
+        BtnArguments.Click += async (_, __) =>
+        {
+            await _vm.EditArgumentsAsync();
             List.Items.Refresh();
         };
         BtnApply.Click += async (_, __) =>
@@ -50,7 +57,7 @@ public partial class MainWindow : Window
             ShowNotification("Shortcut removed from Startup folder!", AccentColor: false);
         };
 
-        Closing += (_, e) =>
+        Closing += async (_, e) =>
         {
             if (!_vm.ShortcutExists())
             {
@@ -64,6 +71,8 @@ public partial class MainWindow : Window
                 if (result == MessageBoxResult.Yes)
                 {
                     e.Cancel = true;
+                    await _vm.ApplyAsync();
+                    ShowNotification("Changes applied!\nShortcut created at Startup folder", AccentColor: true);
                 }
             }
         };

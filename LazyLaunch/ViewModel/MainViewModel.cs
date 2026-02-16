@@ -73,6 +73,20 @@ public sealed class MainViewModel
         await _config.SaveAsync(Items);
     }
 
+    public async Task EditArgumentsAsync()
+    {
+        if (SelectedItem is null) return;
+
+        var dialog = new ArgumentsDialog { Owner = System.Windows.Application.Current.MainWindow };
+        dialog.Arguments = SelectedItem.Arguments;
+        
+        if (dialog.ShowDialog() == true)
+        {
+            SelectedItem.Arguments = dialog.Arguments;
+            await _config.SaveAsync(Items);
+        }
+    }
+
     public async Task ApplyAsync()
     {
         await _config.SaveAsync(Items);
@@ -100,11 +114,6 @@ public sealed class MainViewModel
             if (File.Exists(shortcutPath))
             {
                 File.Delete(shortcutPath);
-                MessageBox.Show("Shortcut removido!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            else
-            {
-                MessageBox.Show("Shortcut não encontrado.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
         catch (Exception ex)

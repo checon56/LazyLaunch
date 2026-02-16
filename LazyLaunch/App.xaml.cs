@@ -49,7 +49,8 @@ namespace LazyLaunch
                     {
                         FileName = item.Path,
                         UseShellExecute = true,
-                        WorkingDirectory = Path.GetDirectoryName(item.Path)
+                        WorkingDirectory = Path.GetDirectoryName(item.Path),
+                        Arguments = item.Arguments
                     };
 
                     Process.Start(processInfo);

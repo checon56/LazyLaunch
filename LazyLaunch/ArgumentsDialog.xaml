@@ -1,0 +1,40 @@
+<Window x:Class="LazyLaunch.ArgumentsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Edit Arguments" Height="300" Width="600"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BackgroundBrush}"
+        Foreground="{StaticResource ForegroundBrush}"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Text="Enter custom arguments:" FontSize="14" FontWeight="Bold" Margin="0,0,0,12"/>
+
+        <!-- Input -->
+        <TextBox x:Name="ArgumentsTextBox" Grid.Row="1" 
+                 Background="{StaticResource CardBackgroundBrush}"
+                 Foreground="{StaticResource ForegroundBrush}"
+                 BorderBrush="#404040"
+                 BorderThickness="1"
+                 Padding="12"
+                 VerticalAlignment="Stretch"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"
+                 ToolTip="Example: -silent or /wait 5000"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="BtnOK" Content="OK" Width="100" Height="36" Margin="0,0,12,0"
+                    Style="{StaticResource ModernButtonStyle}" Background="#008000"/>
+            <Button x:Name="BtnCancel" Content="Cancel" Width="100" Height="36"
+                    Style="{StaticResource ModernButtonStyle}"/>
+        </StackPanel>
+    </Grid>
+</Window>

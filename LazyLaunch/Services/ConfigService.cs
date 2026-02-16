@@ -20,10 +20,7 @@ public sealed class ConfigService
 
     public ConfigService()
     {
-        var dir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "LazyLaunch"
-        );
+        var dir = AppDomain.CurrentDomain.BaseDirectory;
         Directory.CreateDirectory(dir);
         ConfigPath = Path.Combine(dir, "config.json");
     }
