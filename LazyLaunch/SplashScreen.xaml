@@ -1,0 +1,22 @@
+﻿<Window x:Class="LazyLaunch.SplashScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LazyLauncher" Height="80" Width="300"
+        WindowStartupLocation="Manual"
+        Background="Transparent"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ShowInTaskbar="False"
+        Topmost="True">
+    <Grid>
+        <Border Background="{StaticResource AccentBrush}" CornerRadius="12" Margin="0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16">
+                <Image Source="pack://application:,,,/app.png" Width="48" Height="48" Margin="0,0,16,0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="LazyLauncher" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="StatusText" Text="Launching..." FontSize="12" Foreground="White" Margin="0,8,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
